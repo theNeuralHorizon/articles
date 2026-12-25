@@ -25,7 +25,7 @@ that should have been loud. dividing by zero in floating point gives you infinit
 but i had already thought of that.
 
 ```go
-return max(median, 1e-6) // a coarse clock can read zero
+return max(times[len(times)/2], 1e-6) // a coarse clock can read zero
 ```
 
 look at the comment. the problem was known, written down, and then covered up. instead of failing, zero became a very small number, and a very small number became a very large result with a unit after it.
