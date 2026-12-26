@@ -71,7 +71,7 @@ text, err := n.ReadFenced("balance", lease.Token)
 err = n.WriteFenced("balance", v, lease.Token)
 ```
 
-now B's read is the moment the store learns about token 2. A comes back, gets refused, and reports an error instead of a success. it held in all 100 schedules, half of them with one client's clock set back as well.
+now B's read is the moment the store learns about token 2. A comes back, gets refused, and reports an error instead of a success. it held in all 100 schedules, 30 of them with one client's clock set back as well.
 
 a compare-and-set on the balance would close the same hole, since A's write would change the value B expects. i have not built that into the library yet.
 
